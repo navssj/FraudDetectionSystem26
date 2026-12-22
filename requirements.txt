@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+pydantic
+python-dotenv
+langgraph
+langgraph-checkpoint-sqlite
+google-adk
+pytest
+httpx

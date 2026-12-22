@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FinTrust · Fraud Investigation</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">◆</span> FinTrust <span class="muted">/ Fraud Investigation</span>
+    </div>
+    <div class="top-controls">
+      <select id="role" title="Acting role">
+        <option value="analyst">Analyst</option>
+        <option value="customer">Customer</option>
+      </select>
+      <input id="apiKey" type="password" placeholder="API key" spellcheck="false" />
+      <span id="llmBadge" class="badge"></span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- ── Left: submit + queue ─────────────────────────── -->
+    <aside class="panel side">
+      <section>
+        <h2>New complaint</h2>
+        <form id="complaintForm">
+          <label>Customer ID <input name="customer_id" value="CUST-1024" required /></label>
+          <label>Transaction ID <input name="transaction_id" value="TXN-98765" required /></label>
+          <label>Your location <input name="customer_location" value="Bengaluru" /></label>
+          <label>Allegation
+            <select name="allegation_hint">
+              <option value="">(let AI decide)</option>
+              <option value="unauthorized">Unauthorized</option>
+              <option value="duplicate">Duplicate</option>
+              <option value="suspicious">Suspicious</option>
+            </select>
+          </label>
+          <label>Complaint
+            <textarea name="complaint_text" rows="4" required>I did not make this ₹45,000 online card payment at NovaMart Electronics. I was in Bengaluru; the charge shows Mumbai. I do not recognize the device used.</textarea>
+          </label>
+          <div class="row">
+            <button type="submit" class="btn primary">Submit</button>
+            <button type="button" id="refCase" class="btn ghost">Reference case</button>
+          </div>
+        </form>
+      </section>
+
+      <section>
+        <div class="row between">
+          <h2>Review queue</h2>
+          <button id="refresh" class="btn ghost">↻</button>
+        </div>
+        <ul id="caseList" class="case-list"></ul>
+      </section>
+    </aside>
+
+    <!-- ── Right: case detail ───────────────────────────── -->
+    <section class="panel detail" id="detail">
+      <div class="empty" id="emptyState">Select or submit a case to begin.</div>
+      <div id="caseView" hidden>
+        <div class="row between wrap">
+          <div>
+            <h2 id="cId"></h2>
+            <span id="cMeta" class="muted"></span>
+          </div>
+          <div class="row">
+            <select id="runtimePick" title="Orchestration runtime">
+              <option value="langgraph">LangGraph</option>
+              <option value="adk">Google ADK</option>
+            </select>
+            <button id="runBtn" class="btn primary">Run investigation</button>
+          </div>
+        </div>
+
+        <div id="recBanner" class="banner" hidden></div>
+
+        <div class="grid2">
+          <div class="card"><h3>Extraction</h3><pre id="extraction"></pre></div>
+          <div class="card"><h3>Risk indicators</h3><pre id="risk"></pre></div>
+        </div>
+        <div class="grid2">
+          <div class="card"><h3>Evidence</h3><pre id="evidence"></pre></div>
+          <div class="card"><h3>Policy citations</h3><div id="policy"></div></div>
+        </div>
+
+        <div class="card" id="reviewCard" hidden>
+          <h3>Analyst disposition</h3>
+          <form id="reviewForm">
+            <input name="analyst_id" placeholder="Analyst ID" value="analyst-01" required />
+            <textarea name="rationale" rows="2" placeholder="Rationale (required)" required></textarea>
+            <input name="final_route" placeholder="Route override (optional)" />
+            <div class="row">
+              <button class="btn primary" name="decision" value="approve">Approve route</button>
+              <button class="btn danger" name="decision" value="reject">Reject</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card"><h3>Audit trail</h3><ul id="audit" class="audit"></ul></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
